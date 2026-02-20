@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Dash – Obstacle Avoidance Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="page-wrapper">
+    <h1 id="game-title">🚀 Sky Dash</h1>
+
+    <!-- HUD: Score + Lives -->
+    <div id="hud">
+      <div id="score-display">⭐ Score: <span id="score">0</span></div>
+      <div id="lives-display">❤️ Lives: <span id="lives">2</span></div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container">
+
+      <!-- Background layers -->
+      <div class="bg-layer bg-far"></div>
+      <div class="bg-layer bg-mid"></div>
+      <div class="bg-layer bg-near"></div>
+
+      <!-- Ground -->
+      <div id="ground"></div>
+
+      <!-- Player -->
+      <div id="player">
+        <div class="player-body">
+          <div class="player-eye"></div>
+          <div class="player-wing"></div>
+        </div>
+        <div class="thrust-flame"></div>
+      </div>
+
+      <!-- Pipes are injected here by JS -->
+
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="overlay-card">
+          <h2>🚀 Sky Dash</h2>
+          <p>Dodge the pipes, collect points!</p>
+          <ul class="controls-list">
+            <li><kbd>Space</kbd> / <kbd>↑</kbd> — Jump</li>
+            <li><kbd>←</kbd> <kbd>→</kbd> — Move Left / Right</li>
+          </ul>
+          <p class="lives-note">You have <strong>2 lives</strong>. Good luck!</p>
+          <button id="start-btn">▶ Start Game</button>
+        </div>
+      </div>
+
+      <!-- Death / Respawn Overlay -->
+      <div id="death-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="death-title">💥 You Got Hit!</h2>
+          <p id="death-msg">One life remaining. Respawning…</p>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2>💀 Game Over</h2>
+          <p>You've used all your lives.</p>
+          <p id="final-score">Final Score: <strong>0</strong></p>
+          <p class="reload-hint">Reload the page to play again.</p>
+        </div>
+      </div>
+
+    </div><!-- end #game-container -->
+
+    <p id="controls-hint">Space / ↑ to jump &nbsp;|&nbsp; ← → to move</p>
+  </div><!-- end #page-wrapper -->
+
+  <script src="game.js"></script>
+</body>
+</html>
